@@ -105,19 +105,24 @@ class LumenThemePlugin extends ThemePlugin
             );
         }
 
+        // Optional background of the light hero panel (empty = a soft tint of the primary colour)
+        $heroBg = $this->safeColour($this->getOption('heroBackground'), '');
+
         // Colour tokens used by styles/lumen.css
         $this->addStyle(
             'lumenTokens',
             ':root{--lm-primary:' . $primary . ';--lm-accent:' . $accent . ';'
+                . ($heroBg !== '' ? '--lm-hero-bg:' . $heroBg . ';' : '')
                 . ($useGoogleFonts
                     ? '--lm-font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--lm-font-serif:"Source Serif 4",Georgia,"Times New Roman",serif;'
                     : '')
                 . '}',
             ['inline' => true, 'priority' => TemplateManager::STYLE_SEQUENCE_LATE]
         );
-        $this->addStyle('lumen', 'styles/lumen.css', ['priority' => TemplateManager::STYLE_SEQUENCE_LAST]);
+        // ?v= makes browsers (and CDNs) fetch the file again whenever it changes
+        $this->addStyle('lumen', 'styles/lumen.css?v=' . $this->assetVersion('styles/lumen.css'), ['priority' => TemplateManager::STYLE_SEQUENCE_LAST]);
 
-        $this->addScript('lumen', 'js/lumen.js');
+        $this->addScript('lumen', 'js/lumen.js?v=' . $this->assetVersion('js/lumen.js'));
 
         // ---- Navigation menu areas ---------------------------------------
         // Assign a navigation menu to each one under Website > Navigation Menus.
@@ -151,12 +156,27 @@ class LumenThemePlugin extends ThemePlugin
             'default' => true,
         ]);
 
+        $this->addOption('heroStyle', 'FieldOptions', [
+            'type' => 'radio',
+            'label' => __('plugins.themes.lumen.option.heroStyle.label'),
+            'description' => __('plugins.themes.lumen.option.heroStyle.description'),
+            'options' => [
+                ['value' => 'split', 'label' => __('plugins.themes.lumen.option.heroStyle.split')],
+                ['value' => 'brand', 'label' => __('plugins.themes.lumen.option.heroStyle.brand')],
+            ],
+            'default' => 'split',
+        ]);
+
         $text = [
+            'heroBackground' => 'FieldText',
+            'latestCount' => 'FieldText',
             'topbarTagline' => 'FieldText',
             'heroEyebrow' => 'FieldText',
             'heroSubtitle' => 'FieldText',
             'heroText' => 'FieldTextarea',
             'highlights' => 'FieldTextarea',
+            'teamLead' => 'FieldTextarea',
+            'principles' => 'FieldTextarea',
             'subjectScope' => 'FieldTextarea',
             'indexing' => 'FieldTextarea',
             'newsletterAction' => 'FieldText',
@@ -185,16 +205,53 @@ class LumenThemePlugin extends ThemePlugin
         $context = $request->getContext();
 
         $highlights = [];
-        foreach ($this->pairs($this->getOption('highlights'), 2) as [$title, $text]) {
-            $highlights[] = ['title' => $title, 'text' => $text];
+        foreach ($this->pairs($this->getOption('highlights'), 3) as $i => [$title, $text, $icon]) {
+            $highlights[] = [
+                'title' => $title,
+                'text' => $text,
+                'icon' => $this->pickIcon($icon, $title . ' ' . $text, self::HIGHLIGHT_RULES, ['check-circle', 'star', 'award', 'bookmark'][$i % 4]),
+            ];
         }
         if (!$highlights && !$this->hasValue('highlights')) {
-            for ($i = 1; $i <= 4; $i++) {
+            foreach ([1 => 'users', 2 => 'lock-open', 3 => 'bar-chart', 4 => 'file-text'] as $i => $icon) {
                 $highlights[] = [
                     'title' => __('plugins.themes.lumen.default.highlight' . $i . '.title'),
                     'text' => __('plugins.themes.lumen.default.highlight' . $i . '.text'),
+                    'icon' => $icon,
                 ];
             }
+        }
+
+        $scope = [];
+        foreach ($this->pairs($this->getOption('subjectScope'), 2) as $i => [$subject, $icon]) {
+            $scope[] = [
+                'name' => $subject,
+                'icon' => $this->pickIcon($icon, $subject, self::SCOPE_RULES, ['book-open', 'compass', 'lightbulb', 'layers'][$i % 4]),
+            ];
+        }
+
+        $principles = [];
+        foreach ($this->pairs($this->getOption('principles'), 2) as [$title, $text]) {
+            if ($title !== '-') { // a lone dash means "show none"
+                $principles[] = ['title' => $title, 'text' => $text];
+            }
+        }
+        if (!$principles && !$this->hasValue('principles')) {
+            foreach (['independence', 'integrity', 'fairness', 'quality'] as $key) {
+                $principles[] = [
+                    'title' => __('plugins.themes.lumen.default.principle.' . $key . '.title'),
+                    'text' => __('plugins.themes.lumen.default.principle.' . $key . '.text'),
+                ];
+            }
+        }
+
+        // Initials for the editorial team avatars ({$name|lumen_initials})
+        try {
+            if (!isset($templateMgr->registered_plugins['modifier']['lumen_initials'])) {
+                $templateMgr->registerPlugin('modifier', 'lumen_initials', [$this, 'initials']);
+            }
+        } catch (\Throwable $e) {
+            error_log('Lumen: could not register lumen_initials: ' . $e->getMessage());
         }
 
         $indexing = [];
@@ -205,7 +262,11 @@ class LumenThemePlugin extends ThemePlugin
         $social = [];
         foreach ($this->pairs($this->getOption('social'), 2) as [$label, $url]) {
             if ($this->safeUrl($url) !== '') {
-                $social[] = ['label' => $label, 'url' => $this->safeUrl($url)];
+                $social[] = [
+                    'label' => $label,
+                    'url' => $this->safeUrl($url),
+                    'icon' => $this->pickIcon('', $label . ' ' . $url, self::SOCIAL_RULES, 'globe'),
+                ];
             }
         }
 
@@ -219,7 +280,11 @@ class LumenThemePlugin extends ThemePlugin
             'heroSubtitle' => $this->textOr('heroSubtitle', 'plugins.themes.lumen.default.heroSubtitle'),
             'heroText' => $this->textOr('heroText', 'plugins.themes.lumen.default.heroText'),
             'highlights' => $highlights,
-            'scope' => $this->lines($this->getOption('subjectScope')),
+            'teamLead' => $this->textOr('teamLead', 'plugins.themes.lumen.default.teamLead'),
+            'principles' => $principles,
+            'scope' => $scope,
+            'heroStyle' => $this->getOption('heroStyle') === 'brand' ? 'brand' : 'split',
+            'latestCount' => max(1, min(8, (int) $this->getOption('latestCount') ?: 2)),
             'indexing' => $indexing,
             'social' => $social,
             'newsletterAction' => $this->safeUrl((string) $this->getOption('newsletterAction')),
@@ -269,6 +334,7 @@ class LumenThemePlugin extends ThemePlugin
             }
             $timestamp = $posted instanceof \DateTimeInterface ? $posted->getTimestamp() : ($posted ? (int) strtotime((string) $posted) : 0);
             $news[] = [
+                'icon' => ['megaphone', 'calendar', 'file-text'][count($news) % 3],
                 'id' => $id,
                 'title' => (string) $title,
                 'text' => (string) $text,
@@ -292,6 +358,93 @@ class LumenThemePlugin extends ThemePlugin
     {
         $value = $this->getOption($option);
         return is_string($value) && trim($value) !== '';
+    }
+
+    /** The file's modification time, used to refresh cached copies after an update. */
+    protected function assetVersion(string $relativePath): string
+    {
+        $mtime = @filemtime(__DIR__ . '/' . $relativePath);
+        return $mtime ? (string) $mtime : '1';
+    }
+
+    // Keyword rules used to pick an icon when the admin has not named one.
+    // First match wins; matching is case-insensitive on whole words or word starts.
+    protected const HIGHLIGHT_RULES = [
+        '/\b(peer|review|referee|editor)/iu' => 'users',
+        '/\bopen\b|\baccess\b/iu' => 'lock-open',
+        '/\bdoi\b|\bcitable\b|\bpersistent\b/iu' => 'file-text',
+        '/\b(publish|annual|biannual|quarter|monthly|issue|frequen|schedule)/iu' => 'calendar',
+        '/\b(index|abstract|discover|search)/iu' => 'search',
+        '/\b(free|fee|apc|waiver|charge)/iu' => 'award',
+        '/\b(fast|rapid|quick|days|weeks|turnaround|decision)/iu' => 'clock',
+        '/\b(ethic|integrity|plagiar|trust|quality)/iu' => 'shield-check',
+        '/\b(global|international|world)/iu' => 'globe',
+    ];
+    protected const SCOPE_RULES = [
+        '/\b(law|legal|justice|rights)/iu' => 'scale',
+        '/\b(epidemiolog|disease|infect|outbreak|surveillance)/iu' => 'activity',
+        '/\b(health|clinical|medic|nursing|midwif|patient|care)/iu' => 'heart-pulse',
+        '/\b(geospatial|geograph|\bgis\b|spatial|mapping|location)/iu' => 'map-pin',
+        '/\b(method|statistic|biostat|measurement|evaluation)/iu' => 'bar-chart',
+        '/\b(data|database|record|registry)/iu' => 'database',
+        '/\b(technolog|digital|informatic|computer|software|engineering|\bai\b)/iu' => 'cpu',
+        '/\b(innovation|idea|philosoph|theolog|ethic)/iu' => 'lightbulb',
+        '/\b(educat|teaching|training|school|learning|pedagog)/iu' => 'graduation-cap',
+        '/\b(econom|financ|trade|market|business|development)/iu' => 'trending-up',
+        '/\b(environment|climate|sustainab|ecolog|agricultur|nutrition|food)/iu' => 'leaf',
+        '/\b(histor|heritage|politic|governance|government|polic|public administration)/iu' => 'landmark',
+        '/\b(linguist|language|communicat|media|literature)/iu' => 'message',
+        '/\b(population|demograph|social|sociolog|communit|gender|youth|famil|women|children)/iu' => 'users',
+        '/\b(anthropolog|psycholog|behaviou?r|mental|human)/iu' => 'user',
+        '/\b(laborator|biolog|chemi|pharma|genetic|microb|science)/iu' => 'flask',
+        '/\b(cultur|global|international|world|africa|asia|europe)/iu' => 'globe',
+    ];
+    protected const SOCIAL_RULES = [
+        '/linkedin/iu' => 'linkedin',
+        '/facebook|fb\.com/iu' => 'facebook',
+        '/instagram/iu' => 'instagram',
+        '/twitter|\bx\.com|^x\s/iu' => 'x',
+        '/youtube|youtu\.be|tiktok|vimeo|video/iu' => 'play',
+        '/mailto:|e-?mail/iu' => 'mail',
+        '/whatsapp|wa\.me|telegram|messenger|chat/iu' => 'message',
+        '/phone|tel:/iu' => 'phone',
+    ];
+
+    /**
+     * An icon class name for a list entry: the name the admin typed if it looks like one,
+     * otherwise the first keyword rule that fits the text, otherwise the fallback.
+     * Names map to the `.lm_i-<name>` CSS classes, so only plain slugs are accepted.
+     */
+    protected function pickIcon(string $named, string $text, array $rules, string $fallback): string
+    {
+        $named = strtolower(trim($named));
+        if ($named === 'none' || $named === '-') {
+            return '';
+        }
+        if (preg_match('/^[a-z0-9]+(?:-[a-z0-9]+){0,3}$/', $named) && strlen($named) <= 24) {
+            return $named;
+        }
+        foreach ($rules as $pattern => $icon) {
+            if (preg_match($pattern, $text)) {
+                return $icon;
+            }
+        }
+        return $fallback;
+    }
+
+    /** Up to two initials from a person's name, ignoring titles such as "Dr." and "Prof.". */
+    public function initials($name): string
+    {
+        $name = preg_replace('/\b(?:Prof(?:essor)?|Dr|Mr|Mrs|Ms|Miss|Rev|Engr|Eng|Pastor|Chief|Sir|Dame)\.?\s+/iu', '', trim((string) $name));
+        $parts = preg_split('/\s+/u', trim($name), -1, PREG_SPLIT_NO_EMPTY);
+        if (!$parts) {
+            return '';
+        }
+        $out = mb_substr($parts[0], 0, 1);
+        if (count($parts) > 1) {
+            $out .= mb_substr($parts[count($parts) - 1], 0, 1);
+        }
+        return mb_strtoupper($out);
     }
 
     /** Non-empty trimmed lines of a textarea. */
@@ -341,6 +494,9 @@ class LumenThemePlugin extends ThemePlugin
     {
         if (in_array($name, ['primaryColor', 'accentColor'], true) && !preg_match('/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', (string) $value)) {
             $value = null;
+        }
+        if ($name === 'heroBackground' && trim((string) $value) !== '' && !preg_match('/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', trim((string) $value))) {
+            $value = null; // keep the default tint when the colour is not a valid hex code
         }
         parent::saveOption($name, $value, $contextId);
     }

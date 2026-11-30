@@ -4,10 +4,10 @@
 ![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
 ![Licence GPL v3](https://img.shields.io/badge/licence-GPL%20v3-green)
 
-Lumen gives an OJS journal a modern, card-based homepage: a hero banner, a floating
-highlights strip, a current-issue showcase with article cards, an About and subject-scope
-section, announcements, indexing logos, a newsletter / submit call-to-action and a
-four-column footer.
+Lumen gives an OJS journal a modern, card-based homepage: a light hero with the picture filling
+the right half, an icon highlights strip, a Latest Research row (current issue plus newest
+articles), side-by-side About and Subject Scope sections with icons, announcements, indexing
+logos, a newsletter / submit call-to-action and a four-column footer.
 
 It is a **child of the Default theme**. Lumen replaces the header, footer, journal homepage
 and issue archive, and re-lays-out the article and issue pages with CSS. Every other page
@@ -38,8 +38,14 @@ Appearance > Theme, and the theme follows them everywhere. A full-page capture i
   (caret buttons, Escape to close).
 - **Article page:** author cards, a framed abstract, hanging-indent references, and a sticky
   details column (cover, PDF/HTML buttons, published date, issue, section, DOI, licence).
+- **Editorial team page:** role sections of member cards with jump links and an editorial principles band (automatic on 3.5), or a paste-in layout for hand-written pages (`lumen/docs/editorial-team-page.html`).
 - **Issue archive:** issues grouped by year, with *Latest* / *Archive* labels, a year filter
   and a quick search (these two need JavaScript; without it the full list is shown).
+- **Icons without extra files.** 43 line icons are built into the stylesheet: highlights, subject
+  scope, announcements and footer social buttons use them, and so can your own pages
+  (`<span class="lm_icon lm_i-users"></span>`). See [`lumen/docs/icons.md`](lumen/docs/icons.md).
+- **Hero you can restyle.** A light split hero (default) or the primary-colour version, with an
+  optional background colour for the light panel.
 - **Configurable homepage** from the admin screen: hero text, highlights strip, subject scope,
   indexing logos, newsletter box, footer tagline and social links. No template editing.
 - **Sections hide themselves** when there is nothing to show (no issue, no announcements,
@@ -120,11 +126,15 @@ Under **Settings > Website > Appearance > Theme**:
 | Use Google Fonts | Inter + Source Serif 4. Untick to use system fonts and avoid any request to Google |
 | Top bar tagline, Footer tagline | Short text lines |
 | Hero eyebrow, subtitle and text | The words in the hero banner |
-| Highlights strip | One per line: `Title \| Description` |
-| Subject scope | One subject per line |
+| Hero style / Hero background colour | Light split hero or primary-colour hero; optional hex colour for the light panel |
+| Highlights strip | One per line: `Title \| Description \| icon` (icon optional) |
+| Subject scope | One per line: `Subject \| icon` (icon optional, chosen from the words if left out) |
+| Articles beside the current issue | 1 to 8, default 2 (one row of three cards) |
 | Indexing | One per line: `Name \| Link \| Logo URL` |
 | Newsletter form address | Where the newsletter box posts. Leave empty to hide the box |
 | Footer connect links | One per line: `Label \| URL` |
+| Editorial team introduction | Sentence under the heading of the editorial masthead page (3.5) |
+| Editorial principles | One per line: `Title \| Statement`. A single `-` hides the band |
 
 ### Content that comes from the rest of OJS
 

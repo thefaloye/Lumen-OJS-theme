@@ -23,7 +23,7 @@
 {/if}
 
 {* ============ Hero ============ *}
-<section class="lm_hero">
+<section class="lm_hero lm_hero--{$lumen.heroStyle|escape}">
 	<div class="lm_container lm_hero_grid">
 		<div class="lm_hero_copy">
 			<p class="lm_eyebrow">{$lumen.heroEyebrow|escape}</p>
@@ -41,6 +41,8 @@
 			<div class="lm_hero_frame">
 				{if $homepageImage}
 					<img src="{$publicFilesDir}/{$homepageImage.uploadName|escape:"url"}" alt="{$homepageImage.altText|escape}">
+				{elseif $lumen.heroStyle == 'split'}
+					<span class="lm_hero_fallback" style="--lm-hero-art:url('{$lumen.heroFallbackImage|escape}')" role="presentation"></span>
 				{else}
 					<img src="{$lumen.heroFallbackImage|escape}" alt="">
 				{/if}
@@ -51,19 +53,24 @@
 
 {* ============ Highlights strip ============ *}
 {if $lumen.highlights}
-	<div class="lm_container lm_highlights_wrap">
-		<ul class="lm_highlights" aria-label="{translate|escape key="plugins.themes.lumen.highlightsLabel"}">
-			{foreach from=$lumen.highlights item=lmHighlight}
-				<li class="lm_highlight">
-					<strong class="lm_highlight_title">{$lmHighlight.title|escape}</strong>
-					{if $lmHighlight.text}<span class="lm_highlight_text">{$lmHighlight.text|escape}</span>{/if}
-				</li>
-			{/foreach}
-		</ul>
+	<div class="lm_highlights_wrap lm_highlights_wrap--{$lumen.heroStyle|escape}">
+		<div class="lm_container">
+			<ul class="lm_highlights" aria-label="{translate|escape key="plugins.themes.lumen.highlightsLabel"}">
+				{foreach from=$lumen.highlights item=lmHighlight}
+					<li class="lm_highlight">
+						{if $lmHighlight.icon}<span class="lm_highlight_icon" aria-hidden="true"><span class="lm_icon lm_i-{$lmHighlight.icon|escape}"></span></span>{/if}
+						<span class="lm_highlight_body">
+							<strong class="lm_highlight_title">{$lmHighlight.title|escape}</strong>
+							{if $lmHighlight.text}<span class="lm_highlight_text">{$lmHighlight.text|escape}</span>{/if}
+						</span>
+					</li>
+				{/foreach}
+			</ul>
+		</div>
 	</div>
 {/if}
 
-{* ============ Latest research (current issue) ============ *}
+{* ============ Latest research (current issue + newest articles) ============ *}
 {if $issue}
 	<section class="lm_section lm_latest" aria-labelledby="lmLatestTitle">
 		<a id="homepageIssue"></a>
@@ -78,8 +85,8 @@
 
 			<div class="lm_latest_grid">
 
-				{* -- Issue card -- *}
-				<article class="lm_issue_card">
+				{* -- Current issue card -- *}
+				<article class="lm_issue_card{if !$issue->getLocalizedCoverImageUrl()} lm_issue_card--nocover{/if}">
 					{assign var=lmIssueCover value=$issue->getLocalizedCoverImageUrl()}
 					{if $lmIssueCover}
 						{capture assign="lmDefaultAlt"}{translate key="issue.viewIssueIdentification" identification=$issue->getIssueIdentification()|escape}{/capture}
@@ -96,85 +103,61 @@
 						{if $issue->hasDescription()}
 							<div class="lm_issue_desc">{$issue->getLocalizedDescription()|strip_unsafe_html}</div>
 						{/if}
-						<div class="lm_actions">
-							<a class="lm_btn lm_btn--primary lm_btn--sm" href="{url page="issue" op="view" path=$issue->getBestIssueId()}">{translate key="plugins.themes.lumen.viewIssue"}</a>
+						<div class="lm_actions lm_issue_actions">
+							<a class="lm_btn lm_btn--accent lm_btn--sm" href="{url page="issue" op="view" path=$issue->getBestIssueId()}"><span class="lm_icon lm_i-book-open" aria-hidden="true"></span>{translate key="plugins.themes.lumen.viewIssue"}</a>
 							<a class="lm_btn lm_btn--ghost lm_btn--sm" href="{url page="issue" op="archive"}">{translate key="plugins.themes.lumen.allIssues"}</a>
 						</div>
 					</div>
 				</article>
 
-				{* -- Article cards (first six articles of the issue) -- *}
-				<div class="lm_articles">
-					<h3 class="lm_sr">{translate key="plugins.themes.lumen.articles"}</h3>
-					{assign var="lmShown" value=0}
-					{assign var="lmLimit" value=6}
-					{foreach from=$publishedSubmissions item=lmSection}
-						{foreach from=$lmSection.articles item=article}
-							{if $lmShown >= $lmLimit}{break}{/if}
-							{assign var="lmShown" value=$lmShown+1}
+				{* -- Article cards -- *}
+				{assign var="lmShown" value=0}
+				{foreach from=$publishedSubmissions item=lmSection}
+					{foreach from=$lmSection.articles item=article}
+						{if $lmShown >= $lumen.latestCount}{break}{/if}
+						{assign var="lmShown" value=$lmShown+1}
 
-							{assign var=publication value=$article->getCurrentPublication()}
-							{assign var=articlePath value=$publication->getData('urlPath')|default:$article->getId()}
-							{assign var="lmShowAuthor" value=false}
-							{if (!$lmSection.hideAuthor && $publication->getData('hideAuthor') == \APP\submission\Submission::AUTHOR_TOC_DEFAULT) || $publication->getData('hideAuthor') == \APP\submission\Submission::AUTHOR_TOC_SHOW}
-								{assign var="lmShowAuthor" value=true}
+						{assign var=publication value=$article->getCurrentPublication()}
+						{assign var=articlePath value=$publication->getData('urlPath')|default:$article->getId()}
+						{assign var="lmShowAuthor" value=false}
+						{if (!$lmSection.hideAuthor && $publication->getData('hideAuthor') == \APP\submission\Submission::AUTHOR_TOC_DEFAULT) || $publication->getData('hideAuthor') == \APP\submission\Submission::AUTHOR_TOC_SHOW}
+							{assign var="lmShowAuthor" value=true}
+						{/if}
+						{assign var="lmAbstract" value=$publication->getLocalizedData('abstract')}
+
+						<article class="lm_article_card">
+							<p class="lm_label">{if $lmSection.title}{$lmSection.title|escape}{else}{translate key="plugins.themes.lumen.articles"}{/if}</p>
+							<h3 class="lm_article_title">
+								<a id="article-{$article->getId()}" href="{url page="article" op="view" path=$articlePath}">
+									{$publication->getLocalizedTitle(null, 'html')|strip_unsafe_html}
+								</a>
+							</h3>
+							{if $lmShowAuthor}
+								<p class="lm_article_authors">{$publication->getAuthorString($authorUserGroups)|escape}</p>
 							{/if}
-							{assign var="lmAbstract" value=$publication->getLocalizedData('abstract')}
-
-							<article class="lm_article_card">
-								{if $lmSection.title}<p class="lm_label">{$lmSection.title|escape}</p>{/if}
-								<h4 class="lm_article_title">
-									<a id="article-{$article->getId()}" href="{url page="article" op="view" path=$articlePath}">
-										{$publication->getLocalizedTitle(null, 'html')|strip_unsafe_html}
-									</a>
-								</h4>
-								{if $lmShowAuthor}
-									<p class="lm_article_authors">{$publication->getAuthorString($authorUserGroups)|escape}</p>
-								{/if}
-								{if $lmAbstract}
-									<p class="lm_article_excerpt">{$lmAbstract|strip_tags|truncate:240:"…"|escape:"html":"UTF-8":false}</p>
-								{/if}
-								<div class="lm_article_foot">
-									<a class="lm_link_arrow lm_link_arrow--sm" href="{url page="article" op="view" path=$articlePath}">{translate key="plugins.themes.lumen.viewArticle"} <span aria-hidden="true">&rarr;</span></a>
-									{if $publication->getData('pages')}<span class="lm_pages">{$publication->getData('pages')|escape}</span>{/if}
-									{if $article->getGalleys()}
-										<ul class="lm_galleys galleys_links">
-											{foreach from=$article->getGalleys() item=galley}
-												{if $primaryGenreIds}
-													{assign var="file" value=$galley->getFile()}
-													{if !$galley->getData('urlRemote') && !($file && in_array($file->getGenreId(), $primaryGenreIds))}
-														{continue}
-													{/if}
-												{/if}
-												<li>
-													{assign var="hasArticleAccess" value=$hasAccess}
-													{if $currentContext->getSetting('publishingMode') == \APP\journal\Journal::PUBLISHING_MODE_OPEN || $publication->getData('accessStatus') == \APP\submission\Submission::ARTICLE_ACCESS_OPEN}
-														{assign var="hasArticleAccess" value=1}
-													{/if}
-													{assign var="id" value="article-{$article->getId()}-galley-{$galley->getId()}"}
-													{include file="frontend/objects/galley_link.tpl" parent=$article publication=$publication id=$id labelledBy="{$id} article-{$article->getId()}" hasAccess=$hasArticleAccess purchaseFee=$currentJournal->getData('purchaseArticleFee') purchaseCurrency=$currentJournal->getData('currency')}
-												</li>
-											{/foreach}
-										</ul>
-									{/if}
-								</div>
-								{call_hook name="Templates::Issue::Issue::Article"}
-							</article>
-						{/foreach}
+							{if $lmAbstract}
+								<p class="lm_article_excerpt">{$lmAbstract|strip_tags|truncate:240:"…"|escape:"html":"UTF-8":false}</p>
+							{/if}
+							<div class="lm_article_foot">
+								<a class="lm_link_arrow lm_link_arrow--sm" href="{url page="article" op="view" path=$articlePath}">{translate key="plugins.themes.lumen.viewArticle"} <span aria-hidden="true">&rarr;</span></a>
+								{if $publication->getData('pages')}<span class="lm_pages">{$publication->getData('pages')|escape}</span>{/if}
+							</div>
+							{call_hook name="Templates::Issue::Issue::Article"}
+						</article>
 					{/foreach}
-
-					<p class="lm_articles_more">
-						<a class="lm_link_arrow" href="{url page="issue" op="archive"}">{translate key="plugins.themes.lumen.viewAllIssues"} <span aria-hidden="true">&rarr;</span></a>
-					</p>
-				</div>
+				{/foreach}
 			</div>
+
+			<p class="lm_latest_more">
+				<a class="lm_link_arrow" href="{url page="issue" op="archive"}">{translate key="plugins.themes.lumen.viewAllIssues"} <span aria-hidden="true">&rarr;</span></a>
+			</p>
 		</div>
 	</section>
 {/if}
 
-{* ============ About + subject scope ============ *}
+{* ============ About + subject scope: two sections side by side ============ *}
 {if $journalDescription || $lumen.scope}
-	<section class="lm_section lm_section--paper lm_about" aria-labelledby="lmAboutTitle">
+	<section class="lm_section lm_about" aria-labelledby="lmAboutTitle">
 		<a id="homepageAbout"></a>
 		<div class="lm_container lm_about_grid{if !$journalDescription || !$lumen.scope} lm_about_grid--single{/if}">
 			{if $journalDescription}
@@ -187,11 +170,16 @@
 				</div>
 			{/if}
 			{if $lumen.scope}
-				<aside class="lm_scope_card" aria-labelledby="lmScopeTitle">
-					<h2 class="lm_scope_title" id="lmScopeTitle">{translate key="plugins.themes.lumen.subjectScope"}</h2>
+				<aside class="lm_scope" aria-labelledby="lmScopeTitle">
+					<header class="lm_section_head lm_section_head--inline">
+						<h2 class="lm_section_title" id="lmScopeTitle">{translate key="plugins.themes.lumen.subjectScope"}</h2>
+					</header>
 					<ul class="lm_scope_list">
 						{foreach from=$lumen.scope item=lmSubject}
-							<li>{$lmSubject|escape}</li>
+							<li>
+								{if $lmSubject.icon}<span class="lm_icon lm_i-{$lmSubject.icon|escape}" aria-hidden="true"></span>{/if}
+								<span>{$lmSubject.name|escape}</span>
+							</li>
 						{/foreach}
 					</ul>
 				</aside>
@@ -212,9 +200,12 @@
 			<div class="lm_news_grid">
 				{foreach from=$lumen.news item=lmNews}
 					<a class="lm_news_card" href="{url page="announcement" op="view" path=$lmNews.id}">
-						{if $lmNews.time}<time class="lm_news_date">{$lmNews.time|date_format:$dateFormatShort}</time>{/if}
-						<h3 class="lm_news_title">{$lmNews.title|escape}</h3>
-						<p class="lm_news_text">{$lmNews.text|strip_tags|truncate:120:"…"|escape:"html":"UTF-8":false}</p>
+						<span class="lm_news_icon" aria-hidden="true"><span class="lm_icon lm_i-{$lmNews.icon|escape}"></span></span>
+						<span class="lm_news_body">
+							{if $lmNews.time}<time class="lm_news_date">{$lmNews.time|date_format:$dateFormatShort}</time>{/if}
+							<h3 class="lm_news_title">{$lmNews.title|escape}</h3>
+							<p class="lm_news_text">{$lmNews.text|strip_tags|truncate:120:"…"|escape:"html":"UTF-8":false}</p>
+						</span>
 						<span class="lm_news_arrow" aria-hidden="true">&rarr;</span>
 					</a>
 				{/foreach}
@@ -252,6 +243,7 @@
 	<div class="lm_container lm_cta_grid{if !$lumen.newsletterAction} lm_cta_grid--single{/if}">
 		{if $lumen.newsletterAction}
 			<div class="lm_cta_card lm_cta_card--news">
+				<span class="lm_cta_icon" aria-hidden="true"><span class="lm_icon lm_i-mail"></span></span>
 				<h2 class="lm_cta_title">{translate key="plugins.themes.lumen.stayInformed"}</h2>
 				<p>{translate key="plugins.themes.lumen.stayInformedText"}</p>
 				<form class="lm_news_form" action="{$lumen.newsletterAction|escape}" method="post" target="_blank" rel="noopener">
@@ -262,6 +254,7 @@
 			</div>
 		{/if}
 		<div class="lm_cta_card lm_cta_card--submit">
+			<span class="lm_cta_icon" aria-hidden="true"><span class="lm_icon lm_i-file-text"></span></span>
 			<h2 class="lm_cta_title">{translate key="plugins.themes.lumen.submitCardTitle"}</h2>
 			<p>{translate key="plugins.themes.lumen.submitCardText"}</p>
 			<a class="lm_btn lm_btn--accent" href="{url page="submission" op="wizard"}">{translate key="plugins.themes.lumen.submitManuscript"} <span aria-hidden="true">&rarr;</span></a>

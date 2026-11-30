@@ -79,7 +79,7 @@
 						<h2 class="lm_footer_heading">{translate key="plugins.themes.lumen.connect"}</h2>
 						<ul class="lm_social">
 							{foreach from=$lumen.social item=lmLink}
-								<li><a href="{$lmLink.url|escape}" rel="noopener">{$lmLink.label|escape}</a></li>
+								<li><a class="lm_social_link" href="{$lmLink.url|escape}" rel="noopener" title="{$lmLink.label|escape}"><span class="lm_icon lm_i-{$lmLink.icon|escape}" aria-hidden="true"></span><span class="lm_sr">{$lmLink.label|escape}</span></a></li>
 							{/foreach}
 						</ul>
 					</div>

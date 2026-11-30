@@ -10,6 +10,7 @@ archive are replaced; the article and issue pages are re-laid-out in CSS; everyt
 (search, login, ...) still works, re-coloured and re-typeset to match.
 
 Works on OJS **3.4.x and 3.5.x** (checked against the 3.4.0 and 3.5.0 source) with the Default theme present (it always ships with OJS).
+The **Editorial Team** page is restyled too: on 3.5 the masthead roles become sections of member cards (a wide card for a single Editor-in-Chief, cards for a few, a compact roll for a large board), with jump links, an Editorial Principles band and the peer reviewer list; on 3.4 or for a hand-written page, paste in the markup from `docs/editorial-team-page.html`.
 On 3.5 the journal *Highlights* carousel, if you have set one up, is shown above the hero, and the footer link points to the Editorial Masthead.
 
 ## Install
@@ -42,8 +43,12 @@ If the two footer areas are left unassigned, sensible default links are shown.
 * **Primary colour / Accent colour**: the whole theme, including inner pages, follows these.
 * **Typography**: Inter + Source Serif 4 from Google Fonts (untick to use system fonts,
   which avoids any request to Google).
-* **Hero** text fields, **Highlights strip** (`Title | Description`, one per line),
-  **Subject scope** (one per line), **Indexing** (`Name | Link | Logo URL`),
+* **Hero style**: a light panel with the picture filling the right half (default), or the
+  primary-colour background with a framed picture. **Hero background colour** (hex, optional)
+  sets the light panel's colour; leave it empty for a soft tint of the primary colour.
+* **Hero** text fields, **Highlights strip** (`Title | Description | icon`, one per line),
+  **Subject scope** (`Subject | icon`, one per line), **Articles beside the current issue**
+  (default 2, which makes one row of three cards), **Indexing** (`Name | Link | Logo URL`),
   **Newsletter form address**, **Footer tagline**, **Footer connect links** (`Label | URL`).
 
 Also set, as usual in OJS:
@@ -62,3 +67,21 @@ Also set, as usual in OJS:
   http(s), mailto and site-relative addresses.
 * Translations: add `locale/<locale>/locale.po` copies of `locale/en/locale.po`.
 * Licence: GNU GPL v3, like OJS.
+
+## Editorial team page
+
+- **OJS 3.5 (automatic):** the page at *About > Editorial Masthead* is built from the roles you
+  tick under Settings > Website > Appearance > Masthead. Under Appearance > Theme you can set the
+  introduction sentence and the *Editorial principles* (`Title | Statement` per line; a single `-`
+  hides the band). Names, affiliations, ORCID and start dates come from OJS; e-mail addresses and
+  bios are not part of the masthead data, so they do not appear.
+- **Hand-written (3.4, or when you want e-mail links, subject areas and bios):** open
+  `docs/editorial-team-page.html`, paste it into the editor's *Source* view (3.4: Masthead >
+  Editorial Team; 3.5: a Custom Page navigation item) and replace the sample names.
+
+## Icons
+
+Lumen includes 43 line icons that need no extra files. They appear in the highlights strip, the
+subject scope list, announcement cards, the call-to-action cards and the footer social buttons,
+and you can use them in your own pages with `<span class="lm_icon lm_i-users"></span>`.
+Icon names and examples are in `docs/icons.md`.
