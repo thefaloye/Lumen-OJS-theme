@@ -1,0 +1,92 @@
+<!--
+  Lumen: editorial team page, paste-in version.
+
+  Use this when you want a hand-written team page (with subject areas, e-mail links and bios,
+  as on a typical Meridian-style page) instead of the automatic masthead.
+
+  HOW TO USE
+  1. OJS 3.4: Settings > Journal > Masthead > Editorial Team, click "Source" in the editor and paste this.
+     OJS 3.5: Settings > Website > Navigation Menus > Add Item > Type "Custom Page", give it a path
+     such as editorial-team, click "Source" in the content editor and paste this. Then put the item
+     in your Primary or lumenTopbar menu.
+  2. Replace the sample names. Delete any block you do not need.
+  3. Only the classes matter; Lumen styles them. Sections are chosen by the class on the outer div:
+        lm_team_section--solo   one wide card (Editor-in-Chief)
+        lm_team_section--cards  two to four cards (Associate Editors)
+        lm_team_section--list   a compact roll of names (Editorial Board, five or more)
+-->
+
+<div class="lm_team_tabs">
+  <a href="#lm-eic">Editor-in-Chief</a>
+  <a href="#lm-associate">Associate Editors</a>
+  <a href="#lm-board">Editorial Board</a>
+  <a href="#lm-principles">Editorial Principles</a>
+</div>
+
+<div class="lm_team_section lm_team_section--solo" id="lm-eic">
+  <div class="lm_team_head"><h2>Editor-in-Chief</h2></div>
+  <ul class="lm_team_grid">
+    <li class="lm_member">
+      <span class="lm_member_avatar">AH</span>
+      <div class="lm_member_body">
+        <h3 class="lm_member_name">Prof. Amira Haddad</h3>
+        <p class="lm_member_aff">Example Institute for Humanities, Jordan</p>
+        <p class="lm_member_bio">Leads the journal's editorial direction, oversees peer review and safeguards the independence of editorial decisions.</p>
+        <a class="lm_member_mail" href="mailto:editor@example.org">editor@example.org</a>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<div class="lm_team_section lm_team_section--cards" id="lm-associate">
+  <div class="lm_team_head"><h2>Associate Editors</h2></div>
+  <ul class="lm_team_grid">
+    <li class="lm_member">
+      <span class="lm_member_avatar">DO</span>
+      <div class="lm_member_body">
+        <p class="lm_member_role">Society and Culture</p>
+        <h3 class="lm_member_name">Dr. Daniel Okafor</h3>
+        <p class="lm_member_aff">Northbridge School of Social Research, UK</p>
+        <a class="lm_member_mail" href="mailto:daniel@example.org">daniel@example.org</a>
+      </div>
+    </li>
+    <li class="lm_member">
+      <span class="lm_member_avatar">LQ</span>
+      <div class="lm_member_body">
+        <p class="lm_member_role">Education and Linguistics</p>
+        <h3 class="lm_member_name">Dr. Lina Qureshi</h3>
+        <p class="lm_member_aff">Crescent International University, UAE</p>
+        <a class="lm_member_mail" href="mailto:lina@example.org">lina@example.org</a>
+      </div>
+    </li>
+    <li class="lm_member">
+      <span class="lm_member_avatar">EM</span>
+      <div class="lm_member_body">
+        <p class="lm_member_role">History and Political Studies</p>
+        <h3 class="lm_member_name">Dr. Elena Marovic</h3>
+        <p class="lm_member_aff">Adriatic Centre for Global Studies, Croatia</p>
+        <a class="lm_member_mail" href="mailto:elena@example.org">elena@example.org</a>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<div class="lm_team_section lm_team_section--list" id="lm-board">
+  <div class="lm_team_head"><h2>Editorial Board</h2></div>
+  <ul class="lm_team_grid">
+    <li class="lm_member"><span class="lm_member_avatar">SA</span><div class="lm_member_body"><h3 class="lm_member_name">Dr. Samuel Adeyemi</h3><p class="lm_member_aff">Nigeria</p></div></li>
+    <li class="lm_member"><span class="lm_member_avatar">MT</span><div class="lm_member_body"><h3 class="lm_member_name">Dr. Mei Tanaka</h3><p class="lm_member_aff">Japan</p></div></li>
+    <li class="lm_member"><span class="lm_member_avatar">SB</span><div class="lm_member_body"><h3 class="lm_member_name">Dr. Sofia Benali</h3><p class="lm_member_aff">Morocco</p></div></li>
+    <li class="lm_member"><span class="lm_member_avatar">LF</span><div class="lm_member_body"><h3 class="lm_member_name">Dr. Lucas Ferreira</h3><p class="lm_member_aff">Brazil</p></div></li>
+  </ul>
+</div>
+
+<div class="lm_team_section lm_team_section--principles" id="lm-principles">
+  <div class="lm_team_head"><h2>Editorial Principles</h2></div>
+  <div class="lm_principles">
+    <div class="lm_principle"><h3>Independence</h3><p>Editorial decisions are made on scholarly merit alone.</p></div>
+    <div class="lm_principle"><h3>Integrity</h3><p>We follow recognised standards of publication ethics.</p></div>
+    <div class="lm_principle"><h3>Fairness</h3><p>Every submission receives a respectful, impartial review.</p></div>
+    <div class="lm_principle"><h3>Quality</h3><p>We publish work that is rigorous, clear and useful.</p></div>
+  </div>
+</div>

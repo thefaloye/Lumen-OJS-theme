@@ -69,13 +69,13 @@ msgid "plugins.themes.lumen.option.highlights.label"
 msgstr "Highlights strip"
 
 msgid "plugins.themes.lumen.option.highlights.description"
-msgstr "Up to four lines in the form: Title | Short description. Leave empty for the defaults."
+msgstr "Up to four lines in the form: Title | Short description | icon. The icon is optional (see docs/icons.md for the names, or type none); if left out, one is chosen from the words in the line. Leave the whole field empty for the defaults."
 
 msgid "plugins.themes.lumen.option.subjectScope.label"
 msgstr "Subject scope"
 
 msgid "plugins.themes.lumen.option.subjectScope.description"
-msgstr "One subject per line. Shown beside the journal description on the homepage. Leave empty to hide."
+msgstr "One subject per line, optionally with an icon: Public Health | heart-pulse. Without an icon, one is chosen from the subject's words (see docs/icons.md for the names). Shown beside the journal description on the homepage. Leave empty to hide."
 
 msgid "plugins.themes.lumen.option.indexing.label"
 msgstr "Indexing and abstracting"
@@ -99,7 +99,7 @@ msgid "plugins.themes.lumen.option.social.label"
 msgstr "Footer connect links"
 
 msgid "plugins.themes.lumen.option.social.description"
-msgstr "One link per line in the form: Label | URL, for example: LinkedIn | https://linkedin.com/company/yourjournal. Use mailto: for an email link."
+msgstr "One link per line in the form: Label | URL, for example: LinkedIn | https://linkedin.com/company/yourjournal. Use mailto: for an email link. Each link is shown as a round icon button chosen from the label or address."
 
 # ---- Default content -------------------------------------------------------
 
@@ -284,3 +284,103 @@ msgstr "View Issue"
 
 msgid "plugins.themes.lumen.archive.toc"
 msgstr "Table of Contents"
+
+msgid "plugins.themes.lumen.option.teamLead.label"
+msgstr "Editorial team introduction"
+
+msgid "plugins.themes.lumen.option.teamLead.description"
+msgstr "A sentence or two under the heading of the Editorial Masthead page. Leave empty for the default."
+
+msgid "plugins.themes.lumen.option.principles.label"
+msgstr "Editorial principles"
+
+msgid "plugins.themes.lumen.option.principles.description"
+msgstr "Shown at the foot of the Editorial Masthead page. One per line in the form: Title | Statement. Leave empty for the defaults, or enter a single dash (-) to hide the section."
+
+msgid "plugins.themes.lumen.default.teamLead"
+msgstr "Meet the scholars who safeguard editorial independence, rigorous peer review and the quality of the research we publish."
+
+msgid "plugins.themes.lumen.default.principle.independence.title"
+msgstr "Independence"
+
+msgid "plugins.themes.lumen.default.principle.independence.text"
+msgstr "Editorial decisions are made on scholarly merit alone."
+
+msgid "plugins.themes.lumen.default.principle.integrity.title"
+msgstr "Integrity"
+
+msgid "plugins.themes.lumen.default.principle.integrity.text"
+msgstr "We follow recognised standards of publication ethics."
+
+msgid "plugins.themes.lumen.default.principle.fairness.title"
+msgstr "Fairness"
+
+msgid "plugins.themes.lumen.default.principle.fairness.text"
+msgstr "Every submission receives a respectful, impartial review."
+
+msgid "plugins.themes.lumen.default.principle.quality.title"
+msgstr "Quality"
+
+msgid "plugins.themes.lumen.default.principle.quality.text"
+msgstr "We publish work that is rigorous, clear and useful."
+
+msgid "plugins.themes.lumen.team.eyebrow"
+msgstr "Scholarly leadership"
+
+msgid "plugins.themes.lumen.team.jumpTo"
+msgstr "Jump to a section"
+
+msgid "plugins.themes.lumen.team.members"
+msgstr "{$count} members"
+
+msgid "plugins.themes.lumen.team.member"
+msgstr "1 member"
+
+msgid "plugins.themes.lumen.team.principles"
+msgstr "Editorial Principles"
+
+msgid "plugins.themes.lumen.team.since"
+msgstr "Since {$date}"
+
+msgid "plugins.themes.lumen.team.empty"
+msgstr "The editorial team has not been published yet."
+
+msgid "plugins.themes.lumen.option.heroStyle.label"
+msgstr "Hero style"
+
+msgid "plugins.themes.lumen.option.heroStyle.description"
+msgstr "How the banner at the top of the homepage looks."
+
+msgid "plugins.themes.lumen.option.heroStyle.split"
+msgstr "Light panel with the picture filling the right half"
+
+msgid "plugins.themes.lumen.option.heroStyle.brand"
+msgstr "Primary colour background with a framed picture"
+
+msgid "plugins.themes.lumen.option.heroBackground.label"
+msgstr "Hero background colour"
+
+msgid "plugins.themes.lumen.option.heroBackground.description"
+msgstr "For the light hero style: a hex colour such as #eef5f4. Leave empty for a soft tint of the primary colour. Choose a light colour, because the text is dark."
+
+msgid "plugins.themes.lumen.option.latestCount.label"
+msgstr "Articles beside the current issue"
+
+msgid "plugins.themes.lumen.option.latestCount.description"
+msgstr "How many article cards to show next to the current issue card on the homepage (1 to 8). The default is 2, which makes one row of three cards."
+
+msgid "plugins.themes.lumen.previousIssues"
+msgstr "Previous Issues"
+
+msgid "plugins.themes.lumen.fromArchive"
+msgstr "From the archive"
+
+msgid "plugins.themes.lumen.browseArchive"
+msgstr "Browse Archive"
+
+msgid "plugins.themes.lumen.option.previousIssues.label"
+msgstr "Previous issues on the homepage"
+
+msgid "plugins.themes.lumen.option.previousIssues.description"
+msgstr "How many earlier issues to list under the current issue (0 to 8). The default is 4, so the homepage shows five issues in all. Enter 0 to hide the row."
+

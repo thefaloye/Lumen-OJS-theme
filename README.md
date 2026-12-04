@@ -1,214 +1,87 @@
-# Lumen: an editorial theme for Open Journal Systems
+# Lumen: an OJS 3.4 theme
 
-![OJS 3.4 | 3.5](https://img.shields.io/badge/OJS-3.4%20%7C%203.5-1a3a6b)
-![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
-![Licence GPL v3](https://img.shields.io/badge/licence-GPL%20v3-green)
+An editorial, card-based journal theme modelled on the layout of the Meridian demo
+(top bar, brand row with ISSNs and a Submit button, hero banner, floating highlights
+strip, current-issue showcase with article cards, About + Subject Scope, announcements,
+indexing logos, newsletter / submit call-to-action, four-column footer).
 
-Lumen gives an OJS journal a modern, card-based homepage: a light hero with the picture filling
-the right half, an icon highlights strip, a Latest Research row (current issue plus newest
-articles), side-by-side About and Subject Scope sections with icons, announcements, indexing
-logos, a newsletter / submit call-to-action and a four-column footer.
+It is a **child of the Default theme**: the header, footer, journal homepage and issue
+archive are replaced; the article and issue pages are re-laid-out in CSS; everything else
+(search, login, ...) still works, re-coloured and re-typeset to match.
 
-It is a **child of the Default theme**. Lumen replaces the header, footer, journal homepage
-and issue archive, and re-lays-out the article and issue pages with CSS. Every other page
-(search, login and so on) keeps working and is re-coloured and re-typeset to match.
-
-![Lumen homepage hero](docs/screenshots/hero.jpg)
-
-<p>
-  <img src="docs/screenshots/mobile.jpg" alt="Lumen on a phone" width="240">
-  <img src="docs/screenshots/hero-green.jpg" alt="Lumen with a different primary colour" width="520">
-</p>
-
-### Article and archive pages
-
-![Article page](docs/screenshots/article.jpg)
-
-![Issue archive](docs/screenshots/archive.jpg)
-
-*Screenshots use placeholder content. The colours (right, in green) are set in one place under
-Appearance > Theme, and the theme follows them everywhere. A full-page capture is in
-[`docs/screenshots/home-full.jpg`](docs/screenshots/home-full.jpg).*
-
-## Features
-
-- **Colour you control.** Pick a primary and an accent colour; the whole theme, inner pages
-  included, follows them.
-- **Fully responsive**, with a mobile menu and keyboard-accessible submenus
-  (caret buttons, Escape to close).
-- **Article page:** author cards, a framed abstract, hanging-indent references, and a sticky
-  details column (cover, PDF/HTML buttons, published date, issue, section, DOI, licence).
-- **Editorial team page:** role sections of member cards with jump links and an editorial principles band (automatic on 3.5), or a paste-in layout for hand-written pages (`lumen/docs/editorial-team-page.html`).
-- **Issue archive:** issues grouped by year, with *Latest* / *Archive* labels, a year filter
-  and a quick search (these two need JavaScript; without it the full list is shown).
-- **Icons without extra files.** 43 line icons are built into the stylesheet: highlights, subject
-  scope, announcements and footer social buttons use them, and so can your own pages
-  (`<span class="lm_icon lm_i-users"></span>`). See [`lumen/docs/icons.md`](lumen/docs/icons.md).
-- **Hero you can restyle.** A light split hero (default) or the primary-colour version, with an
-  optional background colour for the light panel.
-- **Configurable homepage** from the admin screen: hero text, highlights strip, subject scope,
-  indexing logos, newsletter box, footer tagline and social links. No template editing.
-- **Sections hide themselves** when there is nothing to show (no issue, no announcements,
-  no indexing list).
-- **Five navigation areas** you can fill from Website > Navigation Menus.
-- **Typography:** Inter and Source Serif 4, or system fonts if you would rather make no
-  request to Google.
-- **Works with the OJS journal Highlights carousel** on 3.5 (shown above the hero when set).
-- Translatable (`locale/en/locale.po`).
-
-## Compatibility
-
-| OJS | Status |
-|---|---|
-| 3.5.x | Installed and working on 3.5.0.5 |
-| 3.4.x | Written against the 3.4.0 source and tested with a template harness; reports welcome |
-| 3.3 and older | Not supported |
-
-Requires PHP 8.1 or newer (the same as OJS 3.4 / 3.5) and the Default theme, which always
-ships with OJS.
+Works on OJS **3.4.x and 3.5.x** (checked against the 3.4.0 and 3.5.0 source) with the Default theme present (it always ships with OJS).
+The **Editorial Team** page is restyled too: on 3.5 the masthead roles become sections of member cards (a wide card for a single Editor-in-Chief, cards for a few, a compact roll for a large board), with jump links, an Editorial Principles band and the peer reviewer list; on 3.4 or for a hand-written page, paste in the markup from `docs/editorial-team-page.html`.
+On 3.5 the journal *Highlights* carousel, if you have set one up, is shown above the hero, and the footer link points to the Editorial Masthead.
 
 ## Install
 
-> **Do not use GitHub's green "Code > Download ZIP" button.** That archive contains a folder
-> named after the repository, and OJS needs the plugin folder to be called exactly `lumen`.
-> Use the file from the [Releases](../../releases) page instead.
+1. Upload `lumen.tar.gz` under **Settings > Website > Plugins > Upload A New Plugin**
+   (or unpack the `lumen` folder into `plugins/themes/` on the server).
+2. **Enable the plugin.** Go to **Settings > Website > Plugins > Installed Plugins**, filter the
+   category to **Theme Plugins** (or search "Lumen"), and tick the checkbox next to **Lumen Theme**.
+   OJS does not enable uploaded themes automatically, and the Theme dropdown lists enabled themes only.
+3. Go to **Settings > Website > Appearance > Theme**, choose **Lumen Theme**, save.
+4. Clear the template cache once: Administration > Clear Template Cache
+   (and Clear Data Caches), or delete `cache/t_compile/*` and `cache/*.php`.
 
-### Option A: upload in the OJS admin (recommended)
+## Set up the navigation (Settings > Website > Appearance > Navigation Menus)
 
-1. Download `lumen.tar.gz` from the [latest release](../../releases/latest).
-2. In OJS go to **Settings > Website > Plugins > Upload A New Plugin**, choose the file and
-   click **Save**.
-3. **Enable the plugin.** OJS does not enable uploaded themes for you. Open
-   **Settings > Website > Plugins > Installed Plugins**, filter to **Theme Plugins** (or search
-   "Lumen") and tick the box next to **Lumen Theme**.
-4. Go to **Settings > Website > Appearance > Theme**, choose **Lumen Theme** and save.
-5. Clear the caches once: **Administration > Clear Template Cache** and
-   **Clear Data Caches** (or delete `cache/t_compile/*` and `cache/*.php`).
-
-### Option B: copy the folder by hand
-
-1. Copy the `lumen` folder from this repository into your OJS installation as
-   `plugins/themes/lumen/` so that `plugins/themes/lumen/index.php` exists.
-   Not `plugins/themes/lumen/lumen/index.php`.
-2. Make sure the web server can read it. On Linux that normally means the same owner and
-   permissions as `plugins/themes/default/`.
-3. Continue from step 3 of Option A.
-
-### Updating
-
-Replace the `lumen` folder (or upload the new archive; the version number in `version.xml`
-is raised with every release), then clear the template cache. Your settings are kept.
-
-## Set up
-
-### Navigation menus
-
-Go to **Settings > Website > Appearance > Navigation Menus**, create or edit menus and assign
-them to these Lumen areas:
+Create or edit menus and assign them to these theme areas:
 
 | Area | Where it appears | Suggested items |
 |---|---|---|
-| Primary | Main menu under the logo | Current, Archives, About (with a submenu), Submissions, Announcements |
-| User | Top-right of the top bar | Register, Login (OJS fills this in) |
+| Primary | Main menu under the logo | Current, Archives, About (submenu), Submissions, Announcements |
+| User | Top-right of the top bar | Register, Login (OJS fills this automatically) |
 | lumenTopbar | Small links in the top bar | Editorial Team, Contact |
 | lumenFooterQuick | Footer "Quick Links" | Any custom links |
-| lumenFooterPolicies | Footer "Policies" | Privacy, Author Guidelines, Ethics and so on |
+| lumenFooterPolicies | Footer "Policies" | Privacy, Author Guidelines, Ethics ... |
 
 If the two footer areas are left unassigned, sensible default links are shown.
 
-### Theme options
+## Appearance options (Settings > Website > Appearance > Theme)
 
-Under **Settings > Website > Appearance > Theme**:
+* **Primary colour / Accent colour**: the whole theme, including inner pages, follows these.
+* **Typography**: Inter + Source Serif 4 from Google Fonts (untick to use system fonts,
+  which avoids any request to Google).
+* **Hero style**: a light panel with the picture filling the right half (default), or the
+  primary-colour background with a framed picture. **Hero background colour** (hex, optional)
+  sets the light panel's colour; leave it empty for a soft tint of the primary colour.
+* **Hero** text fields, **Highlights strip** (`Title | Description | icon`, one per line),
+  **Subject scope** (`Subject | icon`, one per line), **Articles beside the current issue**
+  (default 2, which makes one row of three cards), **Previous issues on the homepage** (default 4, so five issues in all; 0 hides the row), **Indexing** (`Name | Link | Logo URL`),
+  **Newsletter form address**, **Footer tagline**, **Footer connect links** (`Label | URL`).
 
-| Option | What it does |
-|---|---|
-| Primary colour / Accent colour | The theme palette |
-| Use Google Fonts | Inter + Source Serif 4. Untick to use system fonts and avoid any request to Google |
-| Top bar tagline, Footer tagline | Short text lines |
-| Hero eyebrow, subtitle and text | The words in the hero banner |
-| Hero style / Hero background colour | Light split hero or primary-colour hero; optional hex colour for the light panel |
-| Highlights strip | One per line: `Title \| Description \| icon` (icon optional) |
-| Subject scope | One per line: `Subject \| icon` (icon optional, chosen from the words if left out) |
-| Articles beside the current issue | 1 to 8, default 2 (one row of three cards) |
-| Indexing | One per line: `Name \| Link \| Logo URL` |
-| Newsletter form address | Where the newsletter box posts. Leave empty to hide the box |
-| Footer connect links | One per line: `Label \| URL` |
-| Editorial team introduction | Sentence under the heading of the editorial masthead page (3.5) |
-| Editorial principles | One per line: `Title \| Statement`. A single `-` hides the band |
+Also set, as usual in OJS:
 
-### Content that comes from the rest of OJS
-
-| Homepage part | Set it under |
-|---|---|
-| Hero image | Appearance > Setup > Homepage Image (a built-in illustration is used if empty) |
-| Journal name, logo, ISSNs | Settings > Journal and Website > Appearance |
-| About text | Settings > Journal > Masthead (journal description) |
-| Current issue and article cards | Issues > Current Issue (publish an issue) |
-| Announcements | Announcements, with "Number of announcements on homepage" above 0 |
+* **Homepage image** (Appearance > Setup > Homepage Image): shown inside the hero frame.
+  Without one, a built-in illustration is used.
+* **Journal logo / ISSNs / Description / Announcements / Current issue cover**: all appear
+  on the homepage automatically; sections hide themselves when there is nothing to show.
+* Announcements show on the homepage when "Number of announcements on homepage" is above 0.
 
 ## Notes
 
-- The newsletter box posts a field named `EMAIL` to the address you give, so a Mailchimp
-  embedded-form action works as is.
-- Option text is stored as plain text and escaped on output. Link and image URLs are limited
-  to http(s), mailto and site-relative addresses.
-- Fonts are loaded from Google Fonts when the option is on. If your privacy policy forbids
-  that, untick it.
+* The newsletter box posts the field `EMAIL` to the address you give (Mailchimp's embedded-form
+  action works as is). Leave the address empty to hide the box.
+* Option text is stored as plain text and escaped on output; link and image URLs are limited to
+  http(s), mailto and site-relative addresses.
+* Translations: add `locale/<locale>/locale.po` copies of `locale/en/locale.po`.
+* Licence: GNU GPL v3, like OJS.
 
-## Troubleshooting
+## Editorial team page
 
-**The theme is not in the Theme dropdown.** The Theme list shows enabled themes only.
-Enable Lumen under Installed Plugins first (step 3 above).
+- **OJS 3.5 (automatic):** the page at *About > Editorial Masthead* is built from the roles you
+  tick under Settings > Website > Appearance > Masthead. Under Appearance > Theme you can set the
+  introduction sentence and the *Editorial principles* (`Title | Statement` per line; a single `-`
+  hides the band). Names, affiliations, ORCID and start dates come from OJS; e-mail addresses and
+  bios are not part of the masthead data, so they do not appear.
+- **Hand-written (3.4, or when you want e-mail links, subject areas and bios):** open
+  `docs/editorial-team-page.html`, paste it into the editor's *Source* view (3.4: Masthead >
+  Editorial Team; 3.5: a Custom Page navigation item) and replace the sample names.
 
-**Lumen is not listed under Installed Plugins at all.** OJS skipped it because the plugin
-failed to load, and the reason is in the PHP error log (a line containing
-`LumenThemePlugin failed to be registered`). Also check that the folder is named `lumen`,
-that `index.php` is directly inside it, and that the web server can read it.
+## Icons
 
-**The homepage shows a blank "500" page.** Clear the template cache
-(Administration > Clear Template Cache), then check the PHP error log. Please
-[open an issue](../../issues) with the log line and your OJS and PHP versions.
-
-**Changes to colours or text do not show.** Clear the template cache and your browser cache.
-
-## Development
-
-```
-.
-├── lumen/                      the plugin (this is what gets installed)
-│   ├── LumenThemePlugin.php    options, styles, scripts, menu areas, template data
-│   ├── index.php               plugin entry point
-│   ├── version.xml  settings.xml
-│   ├── templates/frontend/     header, footer, homepage, issue archive and issue card (Smarty)
-│   ├── styles/lumen.css        theme styles
-│   ├── js/lumen.js             mobile menu and submenu behaviour
-│   ├── images/                 built-in hero illustration
-│   └── locale/en/locale.po     all theme strings
-└── docs/screenshots/
-```
-
-To build the installable archive, run this from the repository root:
-
-```sh
-tar --exclude='.*' -czf lumen.tar.gz lumen
-```
-
-The archive's top-level folder must be `lumen`.
-
-A few things worth knowing if you change the code:
-
-- Lumen supports OJS 3.4 and 3.5, whose templates receive different kinds of objects
-  (3.5 announcements are Eloquent models, for example). Where they differ, the plugin reads
-  the data in PHP and gives the template plain values.
-- The theme calls `$this->setParent('defaultthemeplugin')`; the Default theme's LESS variables
-  are overridden from `init()`.
-- Add a language by copying `locale/en/locale.po` to `locale/<locale>/locale.po`.
-
-## Contributing
-
-Bug reports and pull requests are welcome. When reporting a problem please include your
-OJS version, PHP version and the relevant PHP error-log lines.
-
-## Licence
-
-GNU General Public License v3.0, the same as OJS. See [LICENSE](LICENSE).
+Lumen includes 43 line icons that need no extra files. They appear in the highlights strip, the
+subject scope list, announcement cards, the call-to-action cards and the footer social buttons,
+and you can use them in your own pages with `<span class="lm_icon lm_i-users"></span>`.
+Icon names and examples are in `docs/icons.md`.
