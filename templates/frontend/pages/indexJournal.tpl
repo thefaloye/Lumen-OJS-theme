@@ -197,10 +197,10 @@
 {/if}
 
 {* ============ About + subject scope: two sections side by side ============ *}
-{if $journalDescription || $lumen.scope}
+{if $journalDescription || $lumen.scope || $lumen.stats}
 	<section class="lm_section lm_about" aria-labelledby="lmAboutTitle">
 		<a id="homepageAbout"></a>
-		<div class="lm_container lm_about_grid{if !$journalDescription || !$lumen.scope} lm_about_grid--single{/if}">
+		<div class="lm_container lm_about_grid{if !$journalDescription || (!$lumen.scope && !$lumen.stats)} lm_about_grid--single{/if}">
 			{if $journalDescription}
 				<div class="lm_about_main">
 					<header class="lm_section_head lm_section_head--inline">
@@ -210,19 +210,36 @@
 					<div class="lm_prose">{$journalDescription}</div>
 				</div>
 			{/if}
-			{if $lumen.scope}
-				<aside class="lm_scope" aria-labelledby="lmScopeTitle">
-					<header class="lm_section_head lm_section_head--inline">
-						<h2 class="lm_section_title" id="lmScopeTitle">{translate key="plugins.themes.lumen.subjectScope"}</h2>
-					</header>
-					<ul class="lm_scope_list">
-						{foreach from=$lumen.scope item=lmSubject}
-							<li>
-								{if $lmSubject.icon}<span class="lm_icon lm_i-{$lmSubject.icon|escape}" aria-hidden="true"></span>{/if}
-								<span>{$lmSubject.name|escape}</span>
-							</li>
-						{/foreach}
-					</ul>
+			{if $lumen.scope || $lumen.stats}
+				<aside class="lm_scope"{if $lumen.scope} aria-labelledby="lmScopeTitle"{/if}>
+					{if $lumen.scope}
+						<header class="lm_section_head lm_section_head--inline">
+							<h2 class="lm_section_title" id="lmScopeTitle">{translate key="plugins.themes.lumen.subjectScope"}</h2>
+						</header>
+						<ul class="lm_scope_list">
+							{foreach from=$lumen.scope item=lmSubject}
+								<li>
+									{if $lmSubject.icon}<span class="lm_icon lm_i-{$lmSubject.icon|escape}" aria-hidden="true"></span>{/if}
+									<span>{$lmSubject.name|escape}</span>
+								</li>
+							{/foreach}
+						</ul>
+					{/if}
+					{if $lumen.stats}
+						<div class="lm_stats{if !$lumen.scope} lm_stats--first{/if}">
+							<div class="lm_stats_grid">
+								{foreach from=$lumen.stats item=lmStat}
+									<div class="lm_stat">
+										<span class="lm_stat_value">{$lmStat.value|escape}</span>
+										{if $lmStat.label}<span class="lm_stat_label">{$lmStat.label|escape}</span>{/if}
+									</div>
+								{/foreach}
+							</div>
+							{if $lumen.statsButton}
+								<a class="lm_btn lm_btn--ghost lm_stats_btn" href="{$lumen.statsButton.url|escape}"{if $lumen.statsButton.external} target="_blank" rel="noopener"{/if}>{$lumen.statsButton.label|escape}</a>
+							{/if}
+						</div>
+					{/if}
 				</aside>
 			{/if}
 		</div>

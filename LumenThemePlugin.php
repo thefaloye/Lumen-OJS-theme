@@ -171,6 +171,9 @@ class LumenThemePlugin extends ThemePlugin
             'heroBackground' => 'FieldText',
             'latestCount' => 'FieldText',
             'previousIssues' => 'FieldText',
+            'journalStats' => 'FieldTextarea',
+            'statsButtonLabel' => 'FieldText',
+            'statsButtonUrl' => 'FieldText',
             'topbarTagline' => 'FieldText',
             'heroEyebrow' => 'FieldText',
             'heroSubtitle' => 'FieldText',
@@ -231,6 +234,16 @@ class LumenThemePlugin extends ThemePlugin
             ];
         }
 
+        // Figures shown in the card under the Subject Scope list: "1-2 weeks | Time to first decision"
+        $stats = [];
+        foreach ($this->pairs($this->getOption('journalStats'), 2) as [$value, $label]) {
+            if ($value !== '' && count($stats) < 6) {
+                $stats[] = ['value' => $value, 'label' => $label];
+            }
+        }
+        $statsUrl = $this->safeUrl((string) $this->getOption('statsButtonUrl'));
+        $statsLabel = trim((string) $this->getOption('statsButtonLabel'));
+
         $principles = [];
         foreach ($this->pairs($this->getOption('principles'), 2) as [$title, $text]) {
             if ($title !== '-') { // a lone dash means "show none"
@@ -284,6 +297,12 @@ class LumenThemePlugin extends ThemePlugin
             'teamLead' => $this->textOr('teamLead', 'plugins.themes.lumen.default.teamLead'),
             'principles' => $principles,
             'scope' => $scope,
+            'stats' => $stats,
+            'statsButton' => ($stats && $statsUrl !== '') ? [
+                'url' => $statsUrl,
+                'label' => $statsLabel !== '' ? $statsLabel : __('plugins.themes.lumen.statsButtonDefault'),
+                'external' => (bool) preg_match('#^https?://#i', $statsUrl),
+            ] : null,
             'heroStyle' => $this->getOption('heroStyle') === 'brand' ? 'brand' : 'split',
             'latestCount' => max(1, min(8, (int) $this->getOption('latestCount') ?: 2)),
             'indexing' => $indexing,

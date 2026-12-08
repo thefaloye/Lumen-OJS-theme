@@ -1508,3 +1508,15 @@ body.lm_body .pkp_structure_main .lm_recent_card,
 	.lm_recent .lm_recent_body { padding: 2px 14px 16px; }
 	.lm_recent .lm_recent_title { font-size: 14.5px; }
 }
+
+/* ---- journal figures card (under Subject Scope) ---- */
+.lm_scope .lm_stats { margin-top: 30px; padding: 26px 28px 28px; background: color-mix(in srgb, var(--lm-brand) 6%, #fff); border: 1px solid color-mix(in srgb, var(--lm-brand) 10%, #fff); border-radius: var(--lm-radius); }
+.lm_scope .lm_stats--first { margin-top: 0; }
+.lm_scope .lm_stats_grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
+.lm_scope .lm_stat { min-width: 0; }
+.lm_scope .lm_stat_value { display: block; font: 700 clamp(25px, 2.5vw, 33px)/1.1 var(--lm-sans); letter-spacing: -.01em; color: var(--lm-brand-deep); overflow-wrap: anywhere; }
+.lm_scope .lm_stat_label { display: block; margin-top: 7px; font-size: 14.5px; line-height: 1.4; color: var(--lm-ink); }
+body.lm_body .pkp_structure_main .lm_stats .lm_stats_btn { display: flex; justify-content: center; width: 100%; box-sizing: border-box; margin-top: 28px; padding: 13px 18px; font-size: 15px; font-weight: 700; color: var(--lm-brand-deep); background: transparent; border-color: var(--lm-brand-deep); }
+body.lm_body .pkp_structure_main .lm_stats .lm_stats_btn:hover,
+body.lm_body .pkp_structure_main .lm_stats .lm_stats_btn:focus { background: var(--lm-brand-deep); color: #fff; }
+@media (max-width: 400px) { .lm_scope .lm_stats { padding: 22px 20px; } .lm_scope .lm_stats_grid { grid-template-columns: minmax(0, 1fr); } }

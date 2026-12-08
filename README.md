@@ -50,6 +50,11 @@ If the two footer areas are left unassigned, sensible default links are shown.
   **Subject scope** (`Subject | icon`, one per line), **Articles beside the current issue**
   (default 2, which makes one row of three cards), **Previous issues on the homepage** (default 4, so five issues in all; 0 hides the row), **Indexing** (`Name | Link | Logo URL`),
   **Newsletter form address**, **Footer tagline**, **Footer connect links** (`Label | URL`).
+* **Journal at a glance (figures)**: a card under the Subject Scope list on the homepage. One figure per
+  line as `Value | Label`, for example `1-2 weeks | Time to first decision`; up to six, shown two to a row.
+  **Figures card: button text** and **button link** add an optional full-width button at the bottom
+  (for example `Recommend to Library`, linking to a page, a `/index.php/...` address or `mailto:`).
+  Leave the figures empty and the card does not appear; the button needs both a link and figures.
 
 Also set, as usual in OJS:
 

@@ -384,3 +384,24 @@ msgstr "Previous issues on the homepage"
 msgid "plugins.themes.lumen.option.previousIssues.description"
 msgstr "How many earlier issues to list under the current issue (0 to 8). The default is 4, so the homepage shows five issues in all. Enter 0 to hide the row."
 
+msgid "plugins.themes.lumen.statsButtonDefault"
+msgstr "Learn more"
+
+msgid "plugins.themes.lumen.option.journalStats.label"
+msgstr "Journal at a glance (figures)"
+
+msgid "plugins.themes.lumen.option.journalStats.description"
+msgstr "A card under the Subject Scope list on the homepage. One figure per line in the form: Value | Label, for example: 1-2 weeks | Time to first decision. Up to six lines, shown two to a row. Leave empty to hide the card."
+
+msgid "plugins.themes.lumen.option.statsButtonLabel.label"
+msgstr "Figures card: button text"
+
+msgid "plugins.themes.lumen.option.statsButtonLabel.description"
+msgstr "Text of the button at the bottom of the card, for example: Recommend to Library. Leave empty for \"Learn more\"."
+
+msgid "plugins.themes.lumen.option.statsButtonUrl.label"
+msgstr "Figures card: button link"
+
+msgid "plugins.themes.lumen.option.statsButtonUrl.description"
+msgstr "Where the button goes: a page address (https://...), a site address such as /index.php/yourjournal/about/contact, or mailto:library@example.org. Leave empty for no button."
+
