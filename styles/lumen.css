@@ -1509,14 +1509,46 @@ body.lm_body .pkp_structure_main .lm_recent_card,
 	.lm_recent .lm_recent_title { font-size: 14.5px; }
 }
 
-/* ---- journal figures card (under Subject Scope) ---- */
-.lm_scope .lm_stats { margin-top: 30px; padding: 26px 28px 28px; background: color-mix(in srgb, var(--lm-brand) 6%, #fff); border: 1px solid color-mix(in srgb, var(--lm-brand) 10%, #fff); border-radius: var(--lm-radius); }
-.lm_scope .lm_stats--first { margin-top: 0; }
-.lm_scope .lm_stats_grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
-.lm_scope .lm_stat { min-width: 0; }
-.lm_scope .lm_stat_value { display: block; font: 700 clamp(25px, 2.5vw, 33px)/1.1 var(--lm-sans); letter-spacing: -.01em; color: var(--lm-brand-deep); overflow-wrap: anywhere; }
-.lm_scope .lm_stat_label { display: block; margin-top: 7px; font-size: 14.5px; line-height: 1.4; color: var(--lm-ink); }
-body.lm_body .pkp_structure_main .lm_stats .lm_stats_btn { display: flex; justify-content: center; width: 100%; box-sizing: border-box; margin-top: 28px; padding: 13px 18px; font-size: 15px; font-weight: 700; color: var(--lm-brand-deep); background: transparent; border-color: var(--lm-brand-deep); }
-body.lm_body .pkp_structure_main .lm_stats .lm_stats_btn:hover,
-body.lm_body .pkp_structure_main .lm_stats .lm_stats_btn:focus { background: var(--lm-brand-deep); color: #fff; }
-@media (max-width: 400px) { .lm_scope .lm_stats { padding: 22px 20px; } .lm_scope .lm_stats_grid { grid-template-columns: minmax(0, 1fr); } }
+/* ---- journal figures card: sits on the hero picture ---- */
+.lm_hero_art--stats { display: grid; }
+.lm_hero_art--stats .lm_hero_frame { grid-area: 1 / 1; }
+.lm_hero_art--stats .lm_hero_frame img { min-height: 400px; }
+.lm_stats { grid-area: 1 / 1; position: relative; z-index: 1; align-self: center; justify-self: center; box-sizing: border-box; width: calc(100% - 56px); max-width: 500px; margin: 36px 0; padding: 28px 30px 30px; color: var(--lm-ink); background: rgba(255, 255, 255, .9); border: 1px solid rgba(255, 255, 255, .7); border-radius: calc(var(--lm-radius) + 4px); box-shadow: 0 18px 44px -18px color-mix(in srgb, var(--lm-brand-deep) 55%, transparent); }
+@supports (backdrop-filter: blur(1px)) { .lm_stats { background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); } }
+.lm_stats_grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
+.lm_stat { min-width: 0; }
+.lm_stat_value { display: block; font: 700 clamp(25px, 2.5vw, 33px)/1.1 var(--lm-sans); letter-spacing: -.01em; color: var(--lm-brand-deep); overflow-wrap: anywhere; }
+.lm_stat_label { display: block; margin-top: 7px; font-size: 14.5px; line-height: 1.4; color: var(--lm-ink); }
+body.lm_body .lm_stats .lm_stats_btn { display: flex; justify-content: center; width: 100%; box-sizing: border-box; margin-top: 28px; padding: 13px 18px; font-size: 15px; font-weight: 700; color: var(--lm-brand-deep); background: rgba(255, 255, 255, .6); border-color: var(--lm-brand-deep); }
+body.lm_body .lm_stats .lm_stats_btn:hover, body.lm_body .lm_stats .lm_stats_btn:focus { background: var(--lm-brand-deep); color: #fff; }
+@media (max-width: 1000px) { .lm_stats { margin: 32px 0; } }
+@media (max-width: 400px) { .lm_stats { width: calc(100% - 32px); padding: 22px 20px; } .lm_stats_grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- floating contact buttons ---- */
+.lm_i-whatsapp { --lm-i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 21l1.65-4.9A9 9 0 1 1 8 19.35L3 21zM9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 8.5z%22/%3E%3C/svg%3E"); }
+.lm_i-telegram { --lm-i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 4L3 11l6 2.5L11 20l3-4.5 5 3.5L21 4zM9 13.5L21 4%22/%3E%3C/svg%3E"); }
+.lm_i-messenger { --lm-i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3a9 9 0 0 0-9 8.8c0 2.6 1.1 4.6 2.9 6V21l3-1.6c.9.2 1.9.3 3.1.3a9 9 0 0 0 0-18zM7.5 13.5l3-3.5 2 2 3-2.5-3 3.5-2-2-3 2.5z%22/%3E%3C/svg%3E"); }
+.lm_float { position: fixed; right: 14px; top: 50%; z-index: 80; transform: translateY(-50%); }
+.lm_float_list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.lm_float_list li { margin: 0; padding: 0; }
+body.lm_body .lm_float .lm_float_btn { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--lm-float, var(--lm-brand)); color: #fff; font-size: 22px; text-decoration: none; box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .45); transition: transform .15s, box-shadow .15s; }
+body.lm_body .lm_float .lm_float_btn:hover, body.lm_body .lm_float .lm_float_btn:focus { color: #fff; text-decoration: none; transform: scale(1.08); box-shadow: 0 12px 26px -8px rgba(0, 0, 0, .5); }
+body.lm_body .lm_float .lm_float_btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px var(--lm-brand-deep); }
+.lm_float_tip { position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); padding: 7px 12px; border-radius: 6px; background: var(--lm-brand-deep); color: #fff; font: 600 13px/1.2 var(--lm-sans); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.lm_float_btn:hover .lm_float_tip, .lm_float_btn:focus-visible .lm_float_tip { opacity: 1; }
+.lm_float_btn--whatsapp { --lm-float: #25d366; }
+.lm_float_btn--messenger { --lm-float: linear-gradient(135deg, #00b2ff, #006aff); }
+.lm_float_btn--telegram { --lm-float: #26a5e4; }
+.lm_float_btn--facebook { --lm-float: #1877f2; }
+.lm_float_btn--linkedin { --lm-float: #0a66c2; }
+.lm_float_btn--x { --lm-float: #111; }
+.lm_float_btn--instagram { --lm-float: linear-gradient(45deg, #f9a03f, #e1306c 55%, #833ab4); }
+.lm_float_btn--youtube { --lm-float: #e62117; }
+.lm_float_btn--email { --lm-float: var(--lm-gold-deep); }
+@media (max-width: 640px) {
+	.lm_float { top: auto; bottom: 16px; right: 10px; transform: none; }
+	.lm_float_list { gap: 10px; }
+	body.lm_body .lm_float .lm_float_btn { width: 44px; height: 44px; font-size: 19px; }
+	.lm_float_tip { display: none; }
+}
+@media print { .lm_float { display: none; } }

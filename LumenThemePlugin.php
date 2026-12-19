@@ -186,6 +186,16 @@ class LumenThemePlugin extends ThemePlugin
             'newsletterAction' => 'FieldText',
             'footerTagline' => 'FieldText',
             'social' => 'FieldTextarea',
+            'floatWhatsapp' => 'FieldText',
+            'floatMessenger' => 'FieldText',
+            'floatTelegram' => 'FieldText',
+            'floatFacebook' => 'FieldText',
+            'floatLinkedin' => 'FieldText',
+            'floatX' => 'FieldText',
+            'floatInstagram' => 'FieldText',
+            'floatYoutube' => 'FieldText',
+            'floatEmail' => 'FieldText',
+            'floatEmailSubject' => 'FieldText',
         ];
         foreach ($text as $name => $type) {
             $this->addOption($name, $type, [
@@ -307,6 +317,7 @@ class LumenThemePlugin extends ThemePlugin
             'latestCount' => max(1, min(8, (int) $this->getOption('latestCount') ?: 2)),
             'indexing' => $indexing,
             'social' => $social,
+            'floating' => $this->floatingButtons(),
             'newsletterAction' => $this->safeUrl((string) $this->getOption('newsletterAction')),
             'news' => $this->homepageAnnouncements($templateMgr),
             'recentIssues' => $this->isJournalHome($args) ? $this->previousIssues($templateMgr, $context) : [],
@@ -556,6 +567,82 @@ class LumenThemePlugin extends ThemePlugin
     {
         $url = trim($url);
         return preg_match('~^(https?://|mailto:|/(?!/))~i', $url) ? $url : '';
+    }
+
+    /** Only http(s) addresses: the floating buttons open other sites, so mailto: and relative paths are not wanted here. */
+    protected function webUrl(string $url): string
+    {
+        $url = trim($url);
+        return preg_match('~^https?://[^\s<>"\']+$~i', $url) ? $url : '';
+    }
+
+    /** A full address, or a bare user name ("@name" or "name") that is turned into an address on $base. */
+    protected function handleUrl(string $value, string $base): string
+    {
+        $value = trim($value);
+        if ($this->webUrl($value) !== '') {
+            return $value;
+        }
+        $value = ltrim($value, '@');
+        return preg_match('/^[A-Za-z0-9._-]{3,64}$/', $value) ? $base . $value : '';
+    }
+
+    /** A WhatsApp address, or a phone number with country code ("+234 800 000 0000"). */
+    protected function whatsappUrl(string $value): string
+    {
+        $value = trim($value);
+        if ($this->webUrl($value) !== '') {
+            return $value;
+        }
+        $digits = preg_replace('/[\s().-]+/', '', $value);
+        $digits = ltrim((string) $digits, '+');
+        return preg_match('/^[0-9]{7,15}$/', $digits) ? 'https://wa.me/' . $digits : '';
+    }
+
+    /** The email button: a plain address (or mailto:address), with an optional subject line. */
+    protected function emailUrl(string $address, string $subject): string
+    {
+        $address = trim(preg_replace('/^mailto:/i', '', trim($address)));
+        $address = trim(explode('?', $address)[0]);
+        if (!filter_var($address, FILTER_VALIDATE_EMAIL)) {
+            return '';
+        }
+        $subject = trim(preg_replace('/[\r\n]+/', ' ', $subject));
+        return 'mailto:' . $address . ($subject !== '' ? '?subject=' . rawurlencode($subject) : '');
+    }
+
+    /**
+     * The floating contact buttons, in display order. A button with no (or an unusable) address
+     * is left out, so nothing appears until it is filled in.
+     */
+    protected function floatingButtons(): array
+    {
+        $opt = fn(string $name): string => trim((string) $this->getOption($name));
+        $candidates = [
+            ['whatsapp', $this->whatsappUrl($opt('floatWhatsapp'))],
+            ['messenger', $this->handleUrl($opt('floatMessenger'), 'https://m.me/')],
+            ['telegram', $this->handleUrl($opt('floatTelegram'), 'https://t.me/')],
+            ['facebook', $this->webUrl($opt('floatFacebook'))],
+            ['linkedin', $this->webUrl($opt('floatLinkedin'))],
+            ['x', $this->webUrl($opt('floatX'))],
+            ['instagram', $this->webUrl($opt('floatInstagram'))],
+            ['youtube', $this->webUrl($opt('floatYoutube'))],
+            ['email', $this->emailUrl($opt('floatEmail'), $opt('floatEmailSubject'))],
+        ];
+        $icons = ['youtube' => 'play', 'email' => 'mail'];
+        $buttons = [];
+        foreach ($candidates as [$key, $url]) {
+            if ($url !== '') {
+                $buttons[] = [
+                    'key' => $key,
+                    'url' => $url,
+                    'icon' => $icons[$key] ?? $key,
+                    'label' => __('plugins.themes.lumen.float.' . $key),
+                    'external' => $key !== 'email',
+                ];
+            }
+        }
+        return $buttons;
     }
 
     /** Validate a #rgb / #rrggbb colour. */

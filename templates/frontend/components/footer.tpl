@@ -102,6 +102,21 @@
 
 	</div><!-- .pkp_structure_page -->
 
+{if $lumen.floating}
+	<nav class="lm_float" aria-label="{translate|escape key="plugins.themes.lumen.float.navLabel"}">
+		<ul class="lm_float_list">
+			{foreach from=$lumen.floating item=lmFloat}
+				<li>
+					<a class="lm_float_btn lm_float_btn--{$lmFloat.key|escape}" href="{$lmFloat.url|escape}"{if $lmFloat.external} target="_blank" rel="noopener"{/if}>
+						<span class="lm_icon lm_i-{$lmFloat.icon|escape}" aria-hidden="true"></span>
+						<span class="lm_float_tip">{$lmFloat.label|escape}</span>
+					</a>
+				</li>
+			{/foreach}
+		</ul>
+	</nav>
+{/if}
+
 {load_script context="frontend"}
 
 {call_hook name="Templates::Common::Footer::PageFooter"}

@@ -391,7 +391,7 @@ msgid "plugins.themes.lumen.option.journalStats.label"
 msgstr "Journal at a glance (figures)"
 
 msgid "plugins.themes.lumen.option.journalStats.description"
-msgstr "A card under the Subject Scope list on the homepage. One figure per line in the form: Value | Label, for example: 1-2 weeks | Time to first decision. Up to six lines, shown two to a row. Leave empty to hide the card."
+msgstr "A card over the hero picture on the homepage. One figure per line in the form: Value | Label, for example: 1-2 weeks | Time to first decision. Up to six lines, shown two to a row. Leave empty to hide the card."
 
 msgid "plugins.themes.lumen.option.statsButtonLabel.label"
 msgstr "Figures card: button text"
@@ -405,3 +405,95 @@ msgstr "Figures card: button link"
 msgid "plugins.themes.lumen.option.statsButtonUrl.description"
 msgstr "Where the button goes: a page address (https://...), a site address such as /index.php/yourjournal/about/contact, or mailto:library@example.org. Leave empty for no button."
 
+msgid "plugins.themes.lumen.statsLabel"
+msgstr "Journal at a glance"
+
+msgid "plugins.themes.lumen.option.floatWhatsapp.label"
+msgstr "Floating button: WhatsApp"
+
+msgid "plugins.themes.lumen.option.floatWhatsapp.description"
+msgstr "A phone number with country code (for example +234 800 000 0000) or a WhatsApp link (https://wa.me/...). Leave empty to hide the button."
+
+msgid "plugins.themes.lumen.option.floatMessenger.label"
+msgstr "Floating button: Messenger"
+
+msgid "plugins.themes.lumen.option.floatMessenger.description"
+msgstr "Your Facebook page user name (for example bloomfieldjournal) or a full https://m.me/... link. Leave empty to hide the button."
+
+msgid "plugins.themes.lumen.option.floatTelegram.label"
+msgstr "Floating button: Telegram"
+
+msgid "plugins.themes.lumen.option.floatTelegram.description"
+msgstr "A Telegram user name (for example @bloomfieldjournal) or a full https://t.me/... link. Leave empty to hide the button."
+
+msgid "plugins.themes.lumen.option.floatFacebook.label"
+msgstr "Floating button: Facebook"
+
+msgid "plugins.themes.lumen.option.floatFacebook.description"
+msgstr "Full address of your Facebook page, starting with https://. Leave empty to hide the button."
+
+msgid "plugins.themes.lumen.option.floatLinkedin.label"
+msgstr "Floating button: LinkedIn"
+
+msgid "plugins.themes.lumen.option.floatLinkedin.description"
+msgstr "Full address of your LinkedIn page, starting with https://. Leave empty to hide the button."
+
+msgid "plugins.themes.lumen.option.floatX.label"
+msgstr "Floating button: X (Twitter)"
+
+msgid "plugins.themes.lumen.option.floatX.description"
+msgstr "Full address of your X profile, starting with https://. Leave empty to hide the button."
+
+msgid "plugins.themes.lumen.option.floatInstagram.label"
+msgstr "Floating button: Instagram"
+
+msgid "plugins.themes.lumen.option.floatInstagram.description"
+msgstr "Full address of your Instagram profile, starting with https://. Leave empty to hide the button."
+
+msgid "plugins.themes.lumen.option.floatYoutube.label"
+msgstr "Floating button: YouTube"
+
+msgid "plugins.themes.lumen.option.floatYoutube.description"
+msgstr "Full address of your YouTube channel, starting with https://. Leave empty to hide the button."
+
+msgid "plugins.themes.lumen.option.floatEmail.label"
+msgstr "Floating button: Email"
+
+msgid "plugins.themes.lumen.option.floatEmail.description"
+msgstr "The address that receives the messages, for example editor@yourjournal.org. Leave empty to hide the button."
+
+msgid "plugins.themes.lumen.option.floatEmailSubject.label"
+msgstr "Floating button: Email subject"
+
+msgid "plugins.themes.lumen.option.floatEmailSubject.description"
+msgstr "Optional subject line filled in when the email button is clicked, for example: Enquiry from the journal website."
+
+msgid "plugins.themes.lumen.float.navLabel"
+msgstr "Quick contact"
+
+msgid "plugins.themes.lumen.float.whatsapp"
+msgstr "Chat on WhatsApp"
+
+msgid "plugins.themes.lumen.float.messenger"
+msgstr "Message us on Messenger"
+
+msgid "plugins.themes.lumen.float.telegram"
+msgstr "Message us on Telegram"
+
+msgid "plugins.themes.lumen.float.facebook"
+msgstr "Follow us on Facebook"
+
+msgid "plugins.themes.lumen.float.linkedin"
+msgstr "Follow us on LinkedIn"
+
+msgid "plugins.themes.lumen.float.x"
+msgstr "Follow us on X"
+
+msgid "plugins.themes.lumen.float.instagram"
+msgstr "Follow us on Instagram"
+
+msgid "plugins.themes.lumen.float.youtube"
+msgstr "Watch us on YouTube"
+
+msgid "plugins.themes.lumen.float.email"
+msgstr "Email the editor"
